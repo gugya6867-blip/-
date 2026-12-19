@@ -2,7 +2,7 @@
 // Serves the game files from ./public and relays player state over WebSocket (/ws).
 'use strict';
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
-const PORT=process.env.PORT||3000,PUB=path.join(__dirname,'public'),MAX=6;
+const PORT=process.env.PORT||3000,PUB=__dirname,MAX=6;
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.png':'image/png','.jpg':'image/jpeg'};
 
 const server=http.createServer((req,res)=>{
